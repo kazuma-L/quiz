@@ -4,6 +4,11 @@ score = 0
 questions = []
 with open("question/question.txt") as file:
     for line in file:
+        if not line.strip():
+            continue
+        if "|" not in line:
+            print("Invalid line format: ", line, ", please use '|' to separate question and answers.")
+            continue
         question,answers = line.strip().split("|")
         question, answers = question.strip(), answers.strip().lower()
         questions.append({"question": question, "answers": answers.split(",")})
@@ -24,6 +29,3 @@ for x in questions:
     if questioning(x):
         score += 1
 print("Your score is: ", score, " out of ", len(questions))
-
-
-    

@@ -8,7 +8,7 @@ with open("question/question.txt") as file:
         if not line.strip():
             continue
         if "|" not in line:
-            print("Invalid line format:", line.strip(), ", please use '|' to separate question and answers.")
+            print('Invalid line format: "' + line.strip() + '", please use "|" to separate question and answers.')
             continue
         question,answers = line.strip().split("|")
         question, answers = question.strip(), answers.strip().lower()

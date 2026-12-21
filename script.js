@@ -6,3 +6,14 @@ const questions = [
 const question = document.getElementById("questions");
 question.textContent = questions[0].question;
 console.log(questions.length);
+const input = document.getElementById("input");
+const submit = document.getElementById("submit");
+const feedback = document.getElementById("feedback");
+submit.addEventListener("click", function() {
+    const response = input.value.trim().toLowerCase();
+    if (questions[0].answers.includes(response)) {
+        feedback.textContent = "Correct!";
+    } else {
+        feedback.textContent = "Incorrect. The correct answer is: " + questions[0].answers[0];
+    }
+});

@@ -1,7 +1,10 @@
 const questions = [
     { question: "What is the capital of France?", answers: ["paris"] },
     { question: "What is 2+2?", answers: ["4"] },
-    { question: "What is the capital city of Japan?", answers: ["tokyo"] }
+    { question: "What is the capital city of Japan?", answers: ["tokyo"] },
+    { question: "What is the capital city of China?", answers: ["beijing"] },
+    { question: "What is 3+4?", answers: ["7"] },
+    { question: "What is 2+4?", answers: ["6"] }
 ];
 
 let questionNum = 0;
@@ -18,6 +21,10 @@ const resultArea = document.getElementById("resultArea");
 const missedList = document.getElementById("missedList");
 const playAgain = document.getElementById("playAgain");
 function startGame() {
+    for (let i = questions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [questions[i], questions[j]] = [questions[j], questions[i]];
+    };
     input.disabled = false;
     submit.disabled = false;
     missedQuestions = [];
@@ -31,8 +38,7 @@ function startGame() {
     missedList.innerHTML = "";
     scoreDisplay.textContent = "";
     resultArea.hidden = true;
-}
-
+};
 startGame();
 submit.addEventListener("click", function () {
 

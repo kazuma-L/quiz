@@ -16,6 +16,7 @@ const feedback = document.getElementById("feedback");
 const scoreDisplay = document.getElementById("score");
 const resultArea = document.getElementById("resultArea");
 const missedList = document.getElementById("missedList");
+const playAgain = document.getElementById("playAgain");
 
 question.textContent = questions[questionNum].question;
 submit.addEventListener("click", function () {
@@ -59,4 +60,19 @@ submit.addEventListener("click", function () {
     } else {
         question.textContent = questions[questionNum].question;
     }
+});
+playAgain.addEventListener("click", function () {
+    input.disabled = false;
+    submit.disabled = false;
+    missedQuestions = [];
+    questionNum = 0;
+    MaxTries = 0;
+    score = 0;
+    question.textContent = questions[questionNum].question;
+    input.value = "";
+    input.focus();
+    feedback.textContent = "";
+    missedList.innerHTML = "";
+    scoreDisplay.textContent = "";
+    resultArea.hidden = true;
 });

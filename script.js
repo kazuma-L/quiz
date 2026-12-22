@@ -17,8 +17,23 @@ const scoreDisplay = document.getElementById("score");
 const resultArea = document.getElementById("resultArea");
 const missedList = document.getElementById("missedList");
 const playAgain = document.getElementById("playAgain");
+function startGame() {
+    input.disabled = false;
+    submit.disabled = false;
+    missedQuestions = [];
+    questionNum = 0;
+    MaxTries = 0;
+    score = 0;
+    question.textContent = questions[questionNum].question;
+    input.value = "";
+    input.focus();
+    feedback.textContent = "";
+    missedList.innerHTML = "";
+    scoreDisplay.textContent = "";
+    resultArea.hidden = true;
+}
 
-question.textContent = questions[questionNum].question;
+startGame();
 submit.addEventListener("click", function () {
 
     const response = input.value.trim().toLowerCase();
@@ -62,17 +77,5 @@ submit.addEventListener("click", function () {
     }
 });
 playAgain.addEventListener("click", function () {
-    input.disabled = false;
-    submit.disabled = false;
-    missedQuestions = [];
-    questionNum = 0;
-    MaxTries = 0;
-    score = 0;
-    question.textContent = questions[questionNum].question;
-    input.value = "";
-    input.focus();
-    feedback.textContent = "";
-    missedList.innerHTML = "";
-    scoreDisplay.textContent = "";
-    resultArea.hidden = true;
+    startGame();
 });

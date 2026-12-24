@@ -55,9 +55,15 @@ Example:
 
 Quiz
 |---'question'
+
 |       |---'question.txt' (the file used for both versions)
+
 |---'README.md'
+
 |---'index.html' (the page of the web version)
+
 |---'quiz.py' (the terminal version)
+
 |---'script.js' (the logic of the web version)
+
 |---'style.css'

@@ -60,3 +60,4 @@ Quiz
 |---'index.html' (the page of the web version)
 |---'quiz.py' (the terminal version)
 |---'script.js' (the logic of the web version)
+|---'style.css'

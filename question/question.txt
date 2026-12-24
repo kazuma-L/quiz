@@ -1,21 +1,8 @@
-法国的首都是什么？|巴黎
-中国的首都是什么？|北京
-日本的首都是什么？|东京
-
-韩国的首都是什么？|首尔
-
-美国的首都是什么？|华盛顿特区
-
-英国的首都是什么？|伦敦
-
-德国的首都是什么？|柏林
-
-意大利的首都是什么？|罗马
-
-西班牙的首都是什么？|马德里
-
-俄罗斯的首都是什么？|莫斯科
-
-加拿大的首都是什么？|渥太华
-
-澳大利亚的首都是什么？|堪培拉
+What is the capital city of France? | Paris
+What is the capital city of German? | Berlin
+What is the capital city of Italy? | Rome
+What is the capital city of Netherlands? | Amsterdam
+What is the capital city of Russia? | Moscow
+What is the capital city of Japan? | Tokyo
+What is the capital city of China? | Beijing
+What is the capital city of United States? | Washington D.C.,washington dc,washington

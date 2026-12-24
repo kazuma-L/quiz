@@ -56,7 +56,7 @@ Example:
 Quiz
 |---'question'
 
-|       |---'question.txt' (the file used for both versions)
+|---|---'question.txt' (the file used for both versions)
 
 |---'README.md'
 

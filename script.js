@@ -1,11 +1,49 @@
-const questions = [
-    { question: "What is the capital of France?", answers: ["paris"] },
-    { question: "What is 2+2?", answers: ["4"] },
-    { question: "What is the capital city of Japan?", answers: ["tokyo"] },
-    { question: "What is the capital city of China?", answers: ["beijing"] },
-    { question: "What is 3+4?", answers: ["7"] },
-    { question: "What is 2+4?", answers: ["6"] }
-];
+async function loadQuestions() {
+    try {
+        const readQuestion = await fetch("question/question.txt");
+        console.log(readQuestion.status, readQuestion.ok);
+        if (!readQuestion.ok) {
+            question.textContent = "Could not find the file.";
+            submit.disabled = true;
+            input.disabled = true; 
+            return;
+        }
+        const text = await readQuestion.text();
+        questions = readLines(text);
+        if (questions.length === 0) {
+            question.textContent = "There is no question in the file.";
+            submit.disabled = true;
+            input.disabled = true;
+            return;
+        }
+        startGame();
+    } catch (error) {
+        question.textContent = "Could not load the file";
+        submit.disabled = true;
+        input.disabled = true;
+        console.log(error);
+    }
+}
+function readLines(text) {
+    const result = [];
+    for (const rawLine of text.split("\n")) {
+        const line = rawLine.trim();
+        if (line === "") {
+            continue;
+        }
+        if (!line.includes("|")) {
+            continue;
+        }
+        const questionAndAnswer = line.split("|");
+        result.push({
+            question: questionAndAnswer[0].trim(),
+            answers: questionAndAnswer[1].trim().toLowerCase().split(",")
+        });
+    }
+    return result;
+}
+
+let questions = [];
 
 let questionNum = 0;
 let MaxTries = 0;
@@ -39,7 +77,6 @@ function startGame() {
     scoreDisplay.textContent = "";
     resultArea.hidden = true;
 };
-startGame();
 submit.addEventListener("click", function () {
 
     const response = input.value.trim().toLowerCase();
@@ -85,3 +122,4 @@ submit.addEventListener("click", function () {
 playAgain.addEventListener("click", function () {
     startGame();
 });
+loadQuestions();
